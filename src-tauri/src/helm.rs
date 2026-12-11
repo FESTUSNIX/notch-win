@@ -547,6 +547,7 @@ async fn poll(app: &AppHandle, bell: &mut Bell, beats: Beats, notch_failing: &mu
             next.today = Some(today);
             next.error = None;
             next.skew_ms = skew;
+            crate::bedtime::skew(skew);
             publish(app, next);
             /* ⚠️ After the reading is published, so the island opens onto the
              * nudge rather than onto the thread as it was. While presenting,
@@ -591,6 +592,13 @@ async fn poll(app: &AppHandle, bell: &mut Bell, beats: Beats, notch_failing: &mu
         let mut next = current(app);
         match read {
             Ok(notch) => {
+                /* Bedtime and tonight's pass (bedtime.rs). A Helm without it (no
+                 * `/api/notch`, no `bedtime`, or `null`) covers nothing; a failed
+                 * read keeps what bedtime.rs last heard. */
+                let bedtime = notch.as_ref().and_then(|notch| notch.get("bedtime")).and_then(crate::bedtime::view_of);
+                crate::bedtime::receive(bedtime, next.skew_ms);
+                // The morning screen's offer (morning.rs); none on a day off or from an older Helm.
+                crate::morning::receive(notch.as_ref().and_then(crate::morning::view_of), next.skew_ms);
                 next.notch = notch;
                 *notch_failing = false;
             }

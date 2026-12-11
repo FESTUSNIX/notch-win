@@ -311,6 +311,80 @@ chat, which act as you in Helm), kept in Credential Manager. Nothing is copied b
   **work pass** (Helm, 3 Nov) sends its topic's words with the site (`pass`): a
   window title carrying one (case and Polish letters aside, `on_pass`) is work,
   and isn't covered.
+- **The keeper** (10 Dec; `src-tauri/src/keeper.rs`, `keeper.html`,
+  `src/keeper.ts`). The curtain backs the extension up; the keeper makes switching
+  the extension off pointless. Helm Focus (2.9.0 and later) beats to
+  `http://127.0.0.1:47831/alive` (header `X-Helm-Focus: 1`) every 30 s and when its
+  browser comes to the front, saying whether it may run in private windows. The
+  beat counts for the **browser process its connection came from**, looked up in
+  the TCP table and walked up to the process that owns the windows, never for what
+  the beat says: a second Chrome with its own profile folder doesn't ride on the
+  first one's beats, a script can't beat for a browser, and a web page can't send
+  one (no preflight passes, and its `Origin` isn't `chrome-extension://`). When
+  Helm Guard's config (`%ProgramData%\Helm Guard\config.json`, `coverBrowsers`) says
+  so, a browser in front with no beat for 75 s (25 s grace after it or codenotch
+  starts), or one whose extension isn't allowed in private windows, is covered on
+  its monitor after two seconds: opaque, no Escape, no quiet period, the hide key
+  doesn't touch it, Alt+F4 doesn't close it. **Otwórz rozszerzenia** brings the
+  covered window to the front under the cover and types Ctrl+T,
+  `chrome://extensions/?id=…` and Enter into it (as characters, only while that
+  browser is in front): Chromium drops a `chrome://` address given on its command
+  line and opens an empty tab, which is how it first failed. The cover is raised
+  without taking the keyboard back. The Extensions page and the Web Store are
+  never covered; **Zamknij to okno** closes the browser window. Another window of
+  the same browser in front is covered in its turn (a window with no title, a
+  menu, isn't followed); another program in front lifts it and minimizes the
+  browser's windows, so a quiet browser can't play on a second monitor, and the
+  log names what came to the front. Covered once, a browser is covered again
+  at once (and after codenotch restarts: `keeper.json` beside the config). With
+  the guard's `extension` set, only beats from that extension id count. Never
+  during a call or while presenting; a page that doesn't draw in six seconds is put
+  away and the keeper rests a minute. The curtain gives way while it's up. Without
+  the guard, it only listens and logs (`keeper: Helm Focus … alive in Brave`).
+  Preview: `keeper.html?why=quiet|private&browser=Brave` (or `Firefox`).
+- **Bedtime** (11 Dec; `src-tauri/src/bedtime.rs`, `bedtime.html`, `src/bedtime.ts`).
+  His goal is to be in bed before midnight, and the PC is where the evening runs
+  on. `/api/notch`'s `bedtime` (`{at, firm, ends, pass: {until}, left}`, Helm's
+  Guardian settings → Rhythm → Bedtime, 23:30 by default) is taken on the queue's
+  beat; from `at` the monitor of the window in front is covered (it follows that
+  window to another monitor): "Pora spać.", the screen dimmed but showing through,
+  so what's open can be saved; from `firm` (15 minutes on) and after midnight
+  "Idź spać.", opaque, with the sleep left until 8:00. **Jeszcze 10 minut** (5 once
+  firm) or Escape puts it off; it comes back until the night ends (05:00).
+  ⚠️ **Soft, his call:** it never locks the PC and never turns it off by itself.
+  **Wyłącz komputer** asks once more (a second click within 0.7 s doesn't count)
+  and runs `shutdown /s /t 0` without `/f`, so a program with unsaved work still
+  asks. It opens with the focus on nothing, so stray typing presses no button;
+  the window in front keeps the keyboard under it (Ctrl+S). A **late pass**,
+  taken from the Guardian before 22:00 (two a week, until 02:00 at most), holds it
+  until the pass ends, then it comes firm. The time is Helm's (the skew of its
+  last reading) and Warsaw's, worked out here (`warsaw`), so the PC's clock or
+  time zone doesn't move it. Helm's last word and tonight's snoozes are kept in
+  `bedtime.json`, so it covers offline too and closing codenotch gains nothing; a
+  Helm without bedtime (none, or `null`) covers nothing. It waits during a call,
+  presenting, ambient mode and the keeper's cover; the curtain waits for it. A
+  page that doesn't draw in six seconds is put away for a minute. Preview:
+  `bedtime.html?time=23:41` (`&firm`, `&snoozes=2`, `&left=0`).
+- **The morning** (11 Dec; `src-tauri/src/morning.rs`, `morning.html`,
+  `src/morning.ts`; the column and buttons shared with bedtime in `src/cover.css`).
+  Getting up works for him (Alarmy); starting work doesn't, so the first time he's
+  at the keyboard on a working morning (05:00 to 13:00, Helm's time in Warsaw) the
+  monitor in front says "Dzień dobry." with the request `/api/notch`'s `morning`
+  picks (`{first, agent: {id, title, project, estimate, fromToday}, meeting, start}`:
+  Today's first request in a repo Helm knows the path of, else the best open one,
+  paid work first). **Odpal agenta** starts it as the folders' Start does
+  (`helm_start_claude`: Helm's prompt, the request marked doing, Claude in a
+  terminal in its repo), says where, and puts the screen away four seconds later
+  (the terminal takes the keyboard, and an Escape there would stop Claude, so the
+  Esc hint goes). **Idę zjeść**, Escape or Alt+F4 put it away. Under it: what's
+  first after that, the first meeting, "Do śniadania: kreatyna i omega." and when
+  work starts. ⚠️ **Soft, his call:** once a day, never back after it's put away,
+  nothing locked or charged; the day it was shown is kept in `morning.json`. A
+  `morning` of `null` (a day off, a day the Guardian doesn't run, a closed day, a
+  Helm without it) shows nothing. It waits during a call, presenting, ambient mode
+  and the other covers; the curtain waits for it. It opens with the focus on
+  nothing, so stray typing starts nothing. Preview:
+  `morning.html?agent&first&meeting&time=7:52` (`&queue` for one not from Today).
 - **Gabi** (Helm, 4 Nov): what she sends, read every 10 seconds (`/api/notch/gabi`)
   and sized by what it is. A reaction pours out of the notch across the monitor
   (click-through) and borrows the pill; a tap sends a heart back. The fund or her

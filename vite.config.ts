@@ -29,6 +29,11 @@ export default defineConfig({
         ambient: resolve(__dirname, "ambient.html"),
         // The dim over a locked site in front — see curtain.rs.
         curtain: resolve(__dirname, "curtain.html"),
+        keeper: resolve(__dirname, "keeper.html"),
+        // The cover at his bedtime — see bedtime.rs.
+        bedtime: resolve(__dirname, "bedtime.html"),
+        // The morning screen: good morning, and an agent before breakfast — see morning.rs.
+        morning: resolve(__dirname, "morning.html"),
         // Her reactions, over the whole screen — see gabi.rs.
         fun: resolve(__dirname, "fun.html"),
       },

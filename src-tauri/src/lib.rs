@@ -9,6 +9,9 @@ mod call;
 mod codex;
 mod config;
 mod curtain;
+mod keeper;
+mod bedtime;
+mod morning;
 mod credentials;
 mod drag;
 mod lyrics;
@@ -649,6 +652,18 @@ pub fn run() {
             curtain::curtain_pending,
             curtain::curtain_ready,
             curtain::curtain_close,
+            keeper::keeper_pending,
+            keeper::keeper_ready,
+            keeper::keeper_fix,
+            keeper::keeper_close_window,
+            bedtime::bedtime_pending,
+            bedtime::bedtime_ready,
+            bedtime::bedtime_snooze,
+            bedtime::bedtime_shut_down,
+            morning::morning_pending,
+            morning::morning_ready,
+            morning::morning_away,
+            morning::morning_start_agent,
             crypto::set_wallet_quote,
             weather::get_weather,
             lyrics::get_lyrics,
@@ -823,6 +838,12 @@ pub fn run() {
             gabi::spawn(app.handle().clone());
             // The curtain watches the window in front; Helm's reading reaches it from helm.rs.
             curtain::spawn(app.handle().clone());
+            // A browser in front whose Helm Focus is quiet is covered, when Helm Guard says so.
+            keeper::spawn(app.handle().clone());
+            // At his bedtime the screen he's on is covered until the PC is off; Helm's times reach it from helm.rs.
+            bedtime::spawn(app.handle().clone());
+            // The first time he's at the PC on a working morning: good morning, and an agent on Today's first request before breakfast.
+            morning::spawn(app.handle().clone());
             system::spawn(app.handle().clone());
             // Batch 13 peek sources: earbuds, the mic, the battery; new downloads and screenshots.
             devices::spawn(app.handle().clone());

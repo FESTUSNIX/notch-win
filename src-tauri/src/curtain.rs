@@ -408,6 +408,12 @@ fn monitor_of(raw: isize) -> Option<RECT> {
 fn held(app: &AppHandle) -> bool {
     crate::helm::presenting()
         || crate::ambient::OPEN.load(Ordering::SeqCst)
+        // The keeper's firm cover is up (keeper.rs): one cover at a time.
+        || crate::keeper::OPEN.load(Ordering::SeqCst)
+        // Bedtime's cover is up (bedtime.rs).
+        || crate::bedtime::OPEN.load(Ordering::SeqCst)
+        // The morning screen is up (morning.rs).
+        || crate::morning::OPEN.load(Ordering::SeqCst)
         || app.try_state::<crate::call::CallState>().is_some_and(|state| state.snapshot().active)
         || meeting_now(&crate::calendar::get_calendar(app.clone()).events, chrono::Utc::now())
 }

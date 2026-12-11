@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pora spać</title></head>
+<body>
+<!-- The cover at his bedtime (bedtime.rs). Soft: Escape puts it off, it never locks and never
+     turns the PC off but from his confirmed click. -->
+<div class="cover" id="bedtime" hidden>
+  <div class="dim" aria-hidden="true"></div>
+
+  <main class="column" id="column" tabindex="-1" role="alertdialog" aria-modal="true" aria-labelledby="title" aria-describedby="body">
+    <div class="who">
+      <span class="mark" data-glyph="moon" aria-hidden="true"></span>
+      <span class="where" id="where"></span>
+    </div>
+    <h1 id="title"></h1>
+    <p class="body" id="body"></p>
+
+    <div class="ways">
+      <button class="way is-main" id="off" type="button">Wyłącz komputer</button>
+      <button class="way" id="later" type="button"><span id="laterText"></span><kbd>Esc</kbd></button>
+    </div>
+    <p class="note" id="note" role="status"></p>
+
+    <p class="hint" id="hint"></p>
+  </main>
+</div>
+<script type="module" src="/src/bedtime.ts"></script>
+</body>
+</html>

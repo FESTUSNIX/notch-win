@@ -104,7 +104,7 @@ fn filetime_ticks(ft: FILETIME) -> u64 {
 }
 
 /// The creation time of the process with this pid, in raw FILETIME ticks.
-fn process_start_ticks(pid: u32) -> Option<u64> {
+pub(crate) fn process_start_ticks(pid: u32) -> Option<u64> {
     unsafe {
         let handle: HANDLE = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid).ok()?;
         let mut creation = FILETIME::default();

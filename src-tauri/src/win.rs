@@ -94,6 +94,9 @@ pub fn harden(window: &WebviewWindow) {
          * is held. */
         if (crate::ambient::OPEN.load(std::sync::atomic::Ordering::SeqCst) && window.label() != crate::ambient::LABEL)
             || (crate::curtain::OPEN.load(std::sync::atomic::Ordering::SeqCst) && window.label() != crate::curtain::LABEL)
+            || (crate::keeper::OPEN.load(std::sync::atomic::Ordering::SeqCst) && window.label() != crate::keeper::LABEL)
+            || (crate::bedtime::OPEN.load(std::sync::atomic::Ordering::SeqCst) && window.label() != crate::bedtime::LABEL)
+            || (crate::morning::OPEN.load(std::sync::atomic::Ordering::SeqCst) && window.label() != crate::morning::LABEL)
         {
             return;
         }

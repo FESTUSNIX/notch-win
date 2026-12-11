@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dzień dobry</title></head>
+<body>
+<!-- The morning screen (morning.rs): once a day, the first time he's at the PC. Soft: Idę zjeść or
+     Escape puts it away for the day; Odpal agenta starts Claude Code on the request it names. -->
+<div class="cover morning" id="morning" hidden>
+  <div class="dim" aria-hidden="true"></div>
+
+  <main class="column" id="column" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="title" aria-describedby="body">
+    <div class="who">
+      <span class="mark" data-glyph="sunrise" aria-hidden="true"></span>
+      <span class="where" id="where"></span>
+    </div>
+    <h1 id="title"></h1>
+    <p class="body" id="body"></p>
+
+    <div class="task" id="task" hidden>
+      <span class="task-from" id="taskFrom"></span>
+      <span class="task-title" id="taskTitle"></span>
+      <span class="task-meta" id="taskMeta"></span>
+    </div>
+
+    <div class="ways">
+      <button class="way is-main" id="agent" type="button" hidden>Odpal agenta</button>
+      <button class="way" id="away" type="button"><span>Idę zjeść</span><kbd>Esc</kbd></button>
+    </div>
+    <p class="note" id="note" role="status"></p>
+
+    <ul class="lines" id="lines"></ul>
+  </main>
+</div>
+<script type="module" src="/src/morning.ts"></script>
+</body>
+</html>

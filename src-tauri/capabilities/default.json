@@ -8,7 +8,7 @@
     "tasks",
     "task-editor",
     "ambient",
-    "curtain",
+    "curtain", "keeper", "bedtime", "morning",
     "fun"
   ],
   "permissions": [

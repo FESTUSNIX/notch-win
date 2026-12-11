@@ -1,0 +1,96 @@
+/* The keeper's cover (keeper.rs, keeper.ts).
+ *
+ * The curtain's design system and column, with one difference: the dim is opaque. The curtain is
+ * the same screen with the lights down; this is a browser that isn't safe to look at, so nothing
+ * of it shows through once it has faded in.
+ */
+@import "./tokens.css";
+
+:root {
+  color-scheme: dark;
+  --accent: #00ff88;
+  --sys: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --display: 'Segoe UI Variable Display', var(--sys);
+  --ink-soft: rgba(255, 255, 255, 0.72);
+  --ink-faint: rgba(255, 255, 255, 0.5);
+}
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+* { box-sizing: border-box; }
+button { font: inherit; }
+[hidden] { display: none !important; }
+
+.keeper {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  color: #fff; font-family: var(--sys);
+  user-select: none;
+}
+
+.dim {
+  position: absolute; inset: 0;
+  background: radial-gradient(120% 90% at 50% 42%, #10131a, #050608 70%);
+  opacity: 0;
+  transition: opacity 240ms var(--ease-smooth-out);
+}
+.keeper.is-up .dim { opacity: 1; }
+
+.column {
+  position: relative;
+  width: min(560px, calc(100vw - 48px));
+  display: flex; flex-direction: column; align-items: flex-start;
+  opacity: 0; translate: 0 var(--distance-medium);
+  transition: opacity var(--duration-slow) var(--ease-smooth-out) 120ms, translate var(--duration-slow) var(--ease-smooth-out) 120ms;
+}
+.keeper.is-up .column { opacity: 1; translate: 0 0; }
+.keeper.is-closing .dim { opacity: 0; transition-duration: 240ms; }
+.keeper.is-closing .column { opacity: 0; transition-delay: 0ms; transition-duration: var(--duration-fast); }
+
+.who { display: flex; align-items: center; gap: 12px; }
+.mark {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  color: #fff;
+  background-color: var(--tile-hi); background-image: var(--sheen);
+  box-shadow: var(--hairline), var(--gloss), var(--lift-1);
+}
+.mark svg { width: 20px; height: 20px; }
+.where { font-size: 14px; font-weight: 500; color: var(--ink-soft); }
+
+h1 {
+  margin: 22px 0 0;
+  font: 600 34px/1.15 var(--display); letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.body { margin: 10px 0 0; font-size: 17px; line-height: 1.45; color: var(--ink-soft); text-wrap: pretty; }
+
+.ways { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.way {
+  height: 46px; padding: 0 20px; border: 0; border-radius: 14px; cursor: pointer;
+  font-size: 15px; font-weight: 600; color: #fff;
+  background-color: var(--tile); background-image: var(--sheen);
+  box-shadow: var(--hairline), var(--gloss), var(--lift-1);
+  transition-property: background-color, box-shadow, color, scale, opacity;
+  transition-duration: var(--duration-quick); transition-timing-function: var(--ease-smooth-out);
+}
+.way:hover:not(:disabled) { background-color: var(--tile-hi); box-shadow: var(--hairline), var(--gloss), var(--lift-2); }
+.way:active:not(:disabled) { scale: 0.96; transition-duration: 90ms; }
+.way:disabled { opacity: 0.5; cursor: progress; }
+.way:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.42); outline-offset: 3px; }
+.way.is-main { color: var(--on-accent); background-color: var(--accent); background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 60%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--lift-1), var(--glow-accent); }
+.way.is-main:hover:not(:disabled) { background-color: var(--accent-hi); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--lift-2), var(--glow-accent-hover); }
+
+.note { margin: 14px 0 0; font-size: 14px; color: var(--warn); }
+.hint { margin: 26px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink-faint); }
+
+/* The browser preview only. */
+body.is-preview { background: #e9ebef; }
+.backdrop { position: fixed; inset: 0; display: grid; grid-template-rows: 44px 1fr; background: #f7f7f8; }
+.backdrop .chrome { background: #dfe1e5; border-bottom: 1px solid #cfd2d8; }
+.backdrop .page { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; padding: 24px 40px; }
+.backdrop .video { border-radius: 14px; background: linear-gradient(135deg, #1d3557, #e63946 60%, #f1a208); }
+.backdrop .side { display: flex; flex-direction: column; gap: 14px; }
+.backdrop .side i { height: 94px; border-radius: 10px; background: #e3e5e9; }
+
+[data-motion="never"] .dim, [data-motion="never"] .column { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="always"]) .dim, :root:not([data-motion="always"]) .column { transition: none !important; }
+}
